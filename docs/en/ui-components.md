@@ -144,6 +144,31 @@ The badge draws the white logo over its brand color, renders nothing for
 unknown brands, and announces the brand name ("Visa", "Mastercard",
 "American Express") to screen readers.
 
+## Secure payment badge
+
+Openpay policy requires showing who processes the payment wherever card
+data is captured. `OpenpayCardForm` (and `OpenpayCardFormView`) already
+renders the badge right after the submit button: the caption "Payments
+securely processed by Openpay" with the Openpay logo below it.
+
+If you build your own layout from the individual fields, add the badge
+yourself after your submit button:
+
+```kotlin
+import mx.dev1.openpay.sdk.ui.components.OpenpaySecurePaymentBadge
+
+OpenpaySecurePaymentBadge()
+```
+
+- The caption is translated into the four SDK languages and follows the
+  language override (see [Internationalization](internationalization.md)).
+- The logo follows dark mode: the light artwork is used on light themes
+  and the dark artwork on dark themes. It is chosen from the surface color
+  of the `MaterialTheme` in use, so it also stays right when your app
+  forces a light or dark theme.
+- Screen readers announce the caption and the logo ("Openpay by BBVA") as
+  a single element.
+
 ## XML interop
 
 View-based apps get the same form without any Compose code:

@@ -149,6 +149,32 @@ Le badge dessine le logo blanc sur la couleur de sa marque, n'affiche rien
 pour les marques inconnues et annonce le nom de la marque (« Visa »,
 « Mastercard », « American Express ») aux lecteurs d'écran.
 
+## Badge de paiement sécurisé
+
+La politique d'Openpay exige d'indiquer qui traite le paiement partout où
+des données de carte sont saisies. `OpenpayCardForm` (et
+`OpenpayCardFormView`) affiche déjà le badge juste après le bouton
+d'envoi : la légende « Paiements traités en toute sécurité par Openpay »
+avec le logo Openpay en dessous.
+
+Si vous construisez votre propre mise en page avec les champs individuels,
+ajoutez vous-même le badge après votre bouton d'envoi :
+
+```kotlin
+import mx.dev1.openpay.sdk.ui.components.OpenpaySecurePaymentBadge
+
+OpenpaySecurePaymentBadge()
+```
+
+- La légende est traduite dans les quatre langues du SDK et respecte la
+  langue forcée (voir [Internationalisation](internationalization.md)).
+- Le logo suit le mode sombre : la version claire est utilisée sur les
+  thèmes clairs et la version sombre sur les thèmes sombres. Il est choisi
+  à partir de la couleur de surface du `MaterialTheme` utilisé, il reste
+  donc correct quand votre application force un thème clair ou sombre.
+- Les lecteurs d'écran annoncent la légende et le logo (« Openpay by
+  BBVA ») comme un seul élément.
+
 ## Interopérabilité XML
 
 Les applications basées sur les vues obtiennent le même formulaire sans

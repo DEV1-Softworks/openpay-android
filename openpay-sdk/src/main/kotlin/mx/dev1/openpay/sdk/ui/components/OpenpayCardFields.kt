@@ -26,6 +26,8 @@ object OpenpayFormTags {
     const val CARD_BRAND_LOGO = "openpay_card_brand_logo"
     const val CARD_PREVIEW_BRAND_LOGO = "openpay_card_preview_brand_logo"
     const val SUBMIT_BUTTON = "openpay_submit_button"
+    const val SECURE_PAYMENT_BADGE = "openpay_secure_payment_badge"
+    const val SECURE_PAYMENT_LOGO = "openpay_secure_payment_logo"
 }
 
 @Composable

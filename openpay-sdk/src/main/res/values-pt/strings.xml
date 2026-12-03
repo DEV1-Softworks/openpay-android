@@ -24,4 +24,7 @@
 
     <!-- Ações -->
     <string name="openpay_pay_button">Salvar cartão</string>
+
+    <!-- Selo de pagamento seguro -->
+    <string name="openpay_secure_payment_caption">Pagamentos processados com segurança pela Openpay</string>
 </resources>

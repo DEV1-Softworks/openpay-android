@@ -2,6 +2,7 @@ package mx.dev1.openpay.sdk.ui.components
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -13,6 +14,7 @@ import mx.dev1.openpay.sdk.ui.theme.OpenpayTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -143,6 +145,21 @@ class OpenpayCardFormComposeTest {
         composeRule.onNodeWithTag(OpenpayFormTags.SUBMIT_BUTTON).performClick()
 
         assertEquals("123", checkNotNull(validatedCard).securityCode)
+    }
+
+    @Test
+    fun `secure payment badge is shown after the submit button`() {
+        renderForm()
+
+        val submitButtonBounds = composeRule.onNodeWithTag(OpenpayFormTags.SUBMIT_BUTTON)
+            .getUnclippedBoundsInRoot()
+        val badgeBounds = composeRule.onNodeWithTag(OpenpayFormTags.SECURE_PAYMENT_BADGE)
+            .getUnclippedBoundsInRoot()
+
+        composeRule.onNodeWithText("Payments securely processed by Openpay").assertExists()
+        composeRule.onNodeWithTag(OpenpayFormTags.SECURE_PAYMENT_LOGO, useUnmergedTree = true)
+            .assertExists()
+        assertTrue(badgeBounds.top >= submitButtonBounds.bottom)
     }
 
     @Test
