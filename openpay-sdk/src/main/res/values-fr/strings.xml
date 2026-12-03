@@ -24,4 +24,7 @@
 
     <!-- Actions -->
     <string name="openpay_pay_button">Enregistrer la carte</string>
+
+    <!-- Badge de paiement sécurisé -->
+    <string name="openpay_secure_payment_caption">Paiements traités en toute sécurité par Openpay</string>
 </resources>

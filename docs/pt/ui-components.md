@@ -146,6 +146,32 @@ O badge desenha o logo branco sobre a cor da sua bandeira, não mostra nada
 para bandeiras desconhecidas e anuncia o nome da bandeira ("Visa",
 "Mastercard", "American Express") aos leitores de tela.
 
+## Selo de pagamento seguro
+
+A política da Openpay exige mostrar quem processa o pagamento em qualquer
+lugar onde dados de cartão sejam capturados. O `OpenpayCardForm` (e o
+`OpenpayCardFormView`) já exibe o selo logo após o botão de envio: a
+legenda "Pagamentos processados com segurança pela Openpay" com o logo da
+Openpay abaixo.
+
+Se você montar seu próprio layout com os campos individuais, adicione o
+selo você mesmo após o seu botão de envio:
+
+```kotlin
+import mx.dev1.openpay.sdk.ui.components.OpenpaySecurePaymentBadge
+
+OpenpaySecurePaymentBadge()
+```
+
+- A legenda está traduzida nos quatro idiomas do SDK e respeita o idioma
+  forçado (veja [Internacionalização](internationalization.md)).
+- O logo acompanha o modo escuro: a arte clara é usada em temas claros e a
+  arte escura em temas escuros. Ele é escolhido a partir da cor de
+  superfície do `MaterialTheme` em uso, portanto também fica correto
+  quando seu app força um tema claro ou escuro.
+- Os leitores de tela anunciam a legenda e o logo ("Openpay by BBVA") como
+  um único elemento.
+
 ## Interoperabilidade com XML
 
 Apps baseados em views obtêm o mesmo formulário sem nenhum código Compose:

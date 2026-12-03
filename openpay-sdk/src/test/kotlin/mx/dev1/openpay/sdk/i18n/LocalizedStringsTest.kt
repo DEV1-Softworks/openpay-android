@@ -23,6 +23,10 @@ class LocalizedStringsTest {
     fun `english is the default language`() {
         assertEquals("Card number", context.getString(R.string.openpay_card_number_label))
         assertEquals("Save card", context.getString(R.string.openpay_pay_button))
+        assertEquals(
+            "Payments securely processed by Openpay",
+            context.getString(R.string.openpay_secure_payment_caption),
+        )
     }
 
     @Test
@@ -30,6 +34,10 @@ class LocalizedStringsTest {
     fun `spanish devices get spanish strings`() {
         assertEquals("Número de tarjeta", context.getString(R.string.openpay_card_number_label))
         assertEquals("Guardar tarjeta", context.getString(R.string.openpay_pay_button))
+        assertEquals(
+            "Pagos procesados de forma segura por Openpay",
+            context.getString(R.string.openpay_secure_payment_caption),
+        )
     }
 
     @Test
@@ -37,6 +45,10 @@ class LocalizedStringsTest {
     fun `portuguese devices get portuguese strings`() {
         assertEquals("Número do cartão", context.getString(R.string.openpay_card_number_label))
         assertEquals("Salvar cartão", context.getString(R.string.openpay_pay_button))
+        assertEquals(
+            "Pagamentos processados com segurança pela Openpay",
+            context.getString(R.string.openpay_secure_payment_caption),
+        )
     }
 
     @Test
@@ -44,6 +56,10 @@ class LocalizedStringsTest {
     fun `french devices get french strings`() {
         assertEquals("Numéro de carte", context.getString(R.string.openpay_card_number_label))
         assertEquals("Enregistrer la carte", context.getString(R.string.openpay_pay_button))
+        assertEquals(
+            "Paiements traités en toute sécurité par Openpay",
+            context.getString(R.string.openpay_secure_payment_caption),
+        )
     }
 
     @Test
