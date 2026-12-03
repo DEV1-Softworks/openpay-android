@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,7 +24,8 @@ import mx.dev1.openpay.sdk.ui.state.rememberOpenpayCardFormState
 
 /**
  * Complete card capture form: holder name, card number with live brand
- * detection, expiration and security code, plus a submit button.
+ * detection, expiration and security code, plus a submit button followed by
+ * the [OpenpaySecurePaymentBadge] that Openpay policy requires.
  *
  * Accessibility: every field exposes its label and error text through
  * semantics, the security code stays masked, touch targets keep at least
@@ -98,5 +100,7 @@ fun OpenpayCardForm(
         ) {
             Text(submitButtonText ?: stringResource(R.string.openpay_pay_button))
         }
+
+        OpenpaySecurePaymentBadge(modifier = Modifier.padding(top = 8.dp))
     }
 }

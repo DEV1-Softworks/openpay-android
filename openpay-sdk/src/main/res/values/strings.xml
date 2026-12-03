@@ -24,4 +24,8 @@
 
     <!-- Actions -->
     <string name="openpay_pay_button">Save card</string>
+
+    <!-- Secure payment badge -->
+    <string name="openpay_secure_payment_caption">Payments securely processed by Openpay</string>
+    <string name="openpay_logo_description" translatable="false">Openpay by BBVA</string>
 </resources>

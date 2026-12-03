@@ -24,4 +24,7 @@
 
     <!-- Acciones -->
     <string name="openpay_pay_button">Guardar tarjeta</string>
+
+    <!-- Insignia de pago seguro -->
+    <string name="openpay_secure_payment_caption">Pagos procesados de forma segura por Openpay</string>
 </resources>
